@@ -25,12 +25,22 @@ export function today() {
     onFocus: b => focusBlock(day, b),
   });
   const parts = [grid.el];
-  if (!day.blocks.length) {
+  if (mode === 'edit') {
+    // 편집 모드: 그리드 안 맨 끝에 '+ 블록 추가' 칸 (빈 장이면 크게)
+    const blank = !day.blocks.length;
+    grid.grid.append(h('button', {
+      class: 'add-tile' + (blank ? ' big' : ''), type: 'button',
+      style: { gridColumn: 'span 4', gridRow: `span ${blank ? 2 : 1}` },
+      onclick: () => addBlock(day),
+    }, icon('plus'), blank
+      ? h('span', {}, h('b', {}, '첫 블록 추가'), h('small', {}, '채우고 싶은 칸으로 내 장을 꾸며보세요'))
+      : h('span', {}, '블록 추가')));
+  } else if (!day.blocks.length) {
     parts.push(h('div', { class: 'empty' },
       h('b', {}, '아직 빈 장이에요'),
-      mode === 'edit' ? '아래 ‘블록 추가’로 첫 칸을 만들어보세요.' : '내가 채우고 싶은 칸들로 오늘의 장을 꾸며보세요.',
-      mode === 'write' ? h('div', {}, h('button', { class: 'btn', onclick: () => { mode = 'edit'; today(); addBlock(day); } }, icon('plus'), '블록 추가하기')) : null));
-  } else if (mode === 'write') {
+      '내가 채우고 싶은 칸들로 오늘의 장을 꾸며보세요.',
+      h('div', {}, h('button', { class: 'btn', onclick: () => { mode = 'edit'; today(); addBlock(day); } }, icon('plus'), '블록 추가하기'))));
+  } else {
     parts.push(h('div', { class: 'page-no' }, `— ${stats().pageNo} —`));
   }
   view.replaceChildren(...parts);

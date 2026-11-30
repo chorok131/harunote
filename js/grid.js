@@ -37,7 +37,7 @@ export function mountGrid(day, opt = {}) {
   const drawCells = () => {
     if (!cells || !grid.isConnected) return;
     const c = cellSize();
-    const rows = Math.max(6, Math.round((grid.offsetHeight + GAP) / (c + GAP)) + 2);
+    const rows = Math.max(6, Math.round((grid.offsetHeight + GAP) / (c + GAP)) + 1);
     if (cells.childElementCount !== rows * 4) cells.replaceChildren(...Array.from({ length: rows * 4 }, () => h('i')));
   };
   if (cells) {
